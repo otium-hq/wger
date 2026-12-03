@@ -13,7 +13,7 @@ checks:
     - uv sync --group dev
     - uv run ./manage.py test --parallel auto
 
-image:
+build-image:
   stage: image
   script:
     # Reason: tag = upstream version + our commit, so the playbook pins an exact build
