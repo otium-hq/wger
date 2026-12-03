@@ -1,0 +1,38 @@
+stages:
+  - check
+  - image
+  - mirror
+
+checks:
+  stage: check
+  variables:
+    DJANGO_SETTINGS_MODULE: settings.ci
+    DJANGO_MEDIA_ROOT: $CI_PROJECT_DIR/.media
+  script:
+    - mkdir -p "$DJANGO_MEDIA_ROOT"
+    - uv sync --group dev
+    - uv run ./manage.py test --parallel auto
+
+image:
+  stage: image
+  script:
+    # Reason: tag = upstream version + our commit, so the playbook pins an exact build
+    - VERSION=$(sed -n "s/^VERSION_STRING = '\(.*\)'/\1/p" wger/version.py)
+    - TAG="$CI_REGISTRY_IMAGE:$VERSION-$CI_COMMIT_SHORT_SHA"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -f extras/docker/production/Dockerfile -t "$TAG" .
+    - docker push "$TAG"
+    - echo "pushed $TAG"
+  only:
+    - main
+
+mirror:
+  stage: mirror
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: 0
+  script:
+    - git checkout -B main
+    - git push --mirror git@github.com:otium-hq/wger.git
+  only:
+    - main
