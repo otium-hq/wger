@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Fork of wger: watch ingest, body metrics, history import. See [`../otium/readme.md`](../otium/readme.md) for the system and [`../otium/system_adr.md`](../otium/system_adr.md) for its invariants.
+Fork of wger: body metrics, history import. See [`../otium/readme.md`](../otium/readme.md) for the system and [`../otium/system_adr.md`](../otium/system_adr.md) for its invariants.
 
 ## Core Directive
 
