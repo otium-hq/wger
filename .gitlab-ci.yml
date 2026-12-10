@@ -32,7 +32,8 @@ mirror:
     GIT_STRATEGY: clone
     GIT_DEPTH: 0
   script:
-    - git checkout -B main
-    - git push --mirror git@github.com:otium-hq/wger.git
+    # fork: main and tags only, without --force, so GitHub-only branches (dependabot, upstream PRs) survive
+    - git push git@github.com:otium-hq/wger.git "HEAD:refs/heads/$CI_DEFAULT_BRANCH"
+    - git push git@github.com:otium-hq/wger.git --tags
   only:
     - main
