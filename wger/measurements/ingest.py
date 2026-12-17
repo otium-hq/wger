@@ -36,9 +36,7 @@ from wger.measurements.models.measurement import MeasurementSource
 
 
 EXTERNAL_ID_NAMESPACE: Final = uuid.UUID('6f1c9b7a-2f4e-5d3a-9c8b-1e7d4a2b6c90')
-KNOWN_DEVICES: Final[frozenset[str]] = frozenset(
-    {'renpho-nova', 'renpho-scale', 'ad-cuff', 'galaxy-watch'}
-)
+KNOWN_DEVICES: Final[frozenset[str]] = frozenset({'renpho-scale', 'ad-cuff', 'galaxy-watch'})
 IMPEDANCE_KEY: Final = 'impedance'
 DERIVED_KEYS: Final = frozenset({'bmi'})
 SEGMENTS: Final = ('trunk', 'arm_left', 'arm_right', 'leg_left', 'leg_right')

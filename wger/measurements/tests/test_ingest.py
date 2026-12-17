@@ -45,7 +45,7 @@ class MeasurementIngestTestCase(WgerTestCase):
     The device ingest endpoint: idempotent, per-metric skipped, atomic shapes
     """
 
-    device_id = 'renpho-nova'
+    device_id = 'renpho-scale'
     recorded_at = '2026-12-16T12:00:00Z'
 
     def setUp(self):
