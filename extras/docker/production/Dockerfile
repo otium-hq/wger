@@ -51,7 +51,7 @@ RUN pip3 wheel \
       --no-cache-dir \
       --wheel-dir /wheels \
       --group docker . \
-    && npm install -g sass
+    && npm install -g sass@1.109.0
 
 # Fetch the JS and CSS files.
 # For the react-components npm package, we fetch it manually, extract it and move

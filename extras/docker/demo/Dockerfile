@@ -35,7 +35,7 @@ RUN wget -O- https://deb.nodesource.com/setup_22.x | bash - \
       cargo \
       nodejs \
     && rm -rf /var/lib/apt/lists/* \
-    && npm install -g sass
+    && npm install -g sass@1.109.0
 
 # Build the necessary python wheels
 WORKDIR /home/wger/src

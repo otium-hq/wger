@@ -17,7 +17,7 @@ RUN wget -O- https://deb.nodesource.com/setup_22.x | bash - \
         nodejs \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
-    && npm install -g sass
+    && npm install -g sass@1.109.0
 
 USER wger
 COPY --chown=wger:wger . /home/wger/src
