@@ -88,6 +88,8 @@ METRIC_LIMITS: dict[str, dict[str | None, Limits]] = {
     # A saturation cannot exceed 100 %, and the floor is deliberately far below
     # what a pulse oximeter still displays
     MetricType.BLOOD_OXYGEN: {None: Limits(Decimal(50), Decimal(100), Decimal(90), Decimal(100))},
+    MetricType.SKELETAL_MUSCLE: {None: Limits(Decimal(1), Decimal(90), Decimal(20), Decimal(60))},
+    MetricType.VISCERAL_FAT: {None: Limits(Decimal(1), Decimal(60), Decimal(2), Decimal(20))},
     # The cumulative types hold a whole day, and a rest day really is 0 steps
     MetricType.STEPS: {None: Limits(Decimal(0), Decimal(100000), Decimal(0), Decimal(30000))},
     MetricType.DISTANCE: {None: Limits(Decimal(0), Decimal(500), Decimal(0), Decimal(30))},

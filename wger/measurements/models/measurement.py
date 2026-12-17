@@ -43,6 +43,8 @@ class MeasurementSource(models.TextChoices):
     APPLE = 'apple'
     # Written by the server for calculated categories, see measurements.dynamic
     CALCULATED = 'calculated'
+    # Pushed by a hardware device through the ingest endpoint
+    DEVICE = 'device'
 
 
 class Measurement(models.Model):

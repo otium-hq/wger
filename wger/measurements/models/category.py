@@ -40,6 +40,8 @@ class MetricType(models.TextChoices):
     HEART_RATE = 'heart_rate'
     RESTING_HEART_RATE = 'resting_heart_rate'
     BLOOD_OXYGEN = 'blood_oxygen'
+    SKELETAL_MUSCLE = 'skeletal_muscle'
+    VISCERAL_FAT = 'visceral_fat'
     STEPS = 'steps'
     DISTANCE = 'distance'
     ENERGY = 'energy'

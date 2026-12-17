@@ -21,6 +21,7 @@ import logging
 # Django
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 
 # Third Party
 from drf_spectacular.utils import (
@@ -28,6 +29,7 @@ from drf_spectacular.utils import (
     extend_schema,
 )
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
@@ -41,6 +43,10 @@ from wger.measurements.api.aggregates import (
     value_count_rows,
 )
 from wger.measurements.api.filtersets import MeasurementEntryFilterSet
+from wger.measurements.api.ingest import (
+    IngestEnvelopeSerializer,
+    IngestResultSerializer,
+)
 from wger.measurements.api.serializers import (
     BucketSerializer,
     CategorySerializer,
@@ -48,6 +54,7 @@ from wger.measurements.api.serializers import (
     MeasurementSerializer,
     ValueCountSerializer,
 )
+from wger.measurements.ingest import ingest_measurements
 from wger.measurements.models import (
     Category,
     Measurement,
@@ -163,6 +170,36 @@ class MeasurementViewSet(WgerOwnerObjectModelViewSet):
         if instance.source == MeasurementSource.CALCULATED:
             raise PermissionDenied('A calculated entry is maintained by the server')
         instance.delete()
+
+    @extend_schema(
+        summary='Ingest a device reading envelope',
+        request=IngestEnvelopeSerializer,
+        responses={200: IngestResultSerializer(many=True)},
+    )
+    @action(
+        detail=False,
+        methods=['post'],
+        url_path='ingest',
+        serializer_class=IngestEnvelopeSerializer,
+        pagination_class=None,
+        filter_backends=[],
+    )
+    def ingest(self, request):
+        """
+        Stores one timestamped reading envelope from a device.
+
+        Envelope shape, unknown device, unknown key and unknown unit are a
+        400 and write nothing. A value outside its metric limits is reported
+        as skipped while the rest of the reading is stored.
+        """
+        serializer = IngestEnvelopeSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            with transaction.atomic():
+                results = ingest_measurements(request.user, serializer.validated_data)
+        except ValidationError as error:
+            return Response(error.detail, status=400)
+        return Response(results)
 
     def _read_max_points(self) -> int:
         try:
