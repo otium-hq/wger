@@ -63,7 +63,7 @@ COPY wger/core/static /root/src/wger/core/static
 RUN npm ci --production \
     && npm run build:css:sass \
     && PACKAGE_NAME="@wger-project/react-components" \
-    && RELEASE_URL="https://github.com/otium-hq/react/releases/download/26.11.7-otium/wger-project-react-components-26.11.7.tgz" \
+    && RELEASE_URL="https://github.com/otium-hq/react/releases/download/26.11.7-otium.2/wger-project-react-components-26.11.7.tgz" \
     && mkdir -p node_modules/${PACKAGE_NAME} \
     && wget -qO- ${RELEASE_URL} | tar -xz -C node_modules/${PACKAGE_NAME} --strip-components=1 \
     && find node_modules/${PACKAGE_NAME}/build -exec touch {} +
