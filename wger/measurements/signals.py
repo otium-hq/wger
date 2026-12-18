@@ -27,6 +27,7 @@ from django.dispatch import receiver
 # wger
 # The types have to be imported before the receivers are wired up below,
 # source_models() only knows what is registered
+import wger.measurements.dynamic.composition  # noqa: F401
 import wger.measurements.dynamic.types  # noqa: F401
 from wger.measurements.dynamic.base import (
     all_types,
