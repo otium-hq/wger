@@ -32,8 +32,7 @@ PROTEIN_PER_LBM: Final = Decimal('0.194')
 COMPOSITION_DEPENDENCY: Final = Dependency(
     Measurement,
     user_id=lambda entry: entry.category.user_id,
-    when=lambda entry: entry.category.metric_type
-    in (MetricType.BODY_WEIGHT, MetricType.BODY_FAT),
+    when=lambda entry: entry.category.metric_type in (MetricType.BODY_WEIGHT, MetricType.BODY_FAT),
 )
 
 
@@ -140,4 +139,3 @@ class Protein(DynamicMeasurementType):
             )
             for external_id, date, weight_kg, lean_mass in _lean_mass_pairs(category)
         ]
-
