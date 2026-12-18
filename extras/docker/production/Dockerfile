@@ -54,18 +54,17 @@ RUN pip3 wheel \
     && npm install -g sass@1.109.0
 
 # Fetch the JS and CSS files.
-# For the react-components npm package, we fetch it manually, extract it and move
-# it into node_modules to keep the size of the docker image small(er). Yes, this
-# is hacky and there's probably a better way.
+# The react-components package comes from our fork's GitHub release, so we fetch
+# it manually, extract it and move it into node_modules to keep the size of the
+# docker image small(er). Yes, this is hacky and there's probably a better way.
 COPY package.json package-lock.json ./
 COPY wger/core/static /root/src/wger/core/static
 RUN npm ci --production \
     && npm run build:css:sass \
     && PACKAGE_NAME="@wger-project/react-components" \
-    && PACKAGE_VERSION=$(node -p "require('./package.json').devDependencies['$PACKAGE_NAME']") \
-    && TARBALL=$(npm pack ${PACKAGE_NAME}@${PACKAGE_VERSION}) \
+    && RELEASE_URL="https://github.com/otium-hq/react/releases/download/26.11.7-otium/wger-project-react-components-26.11.7.tgz" \
     && mkdir -p node_modules/${PACKAGE_NAME} \
-    && tar -xzf ${TARBALL} -C node_modules/${PACKAGE_NAME} --strip-components=1
+    && wget -qO- ${RELEASE_URL} | tar -xz -C node_modules/${PACKAGE_NAME} --strip-components=1
 
 ########
 # Final
