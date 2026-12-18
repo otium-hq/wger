@@ -39,6 +39,7 @@ class MetricType(models.TextChoices):
     BLOOD_PRESSURE_DIASTOLIC = 'blood_pressure_diastolic'
     HEART_RATE = 'heart_rate'
     RESTING_HEART_RATE = 'resting_heart_rate'
+    HRV = 'hrv', 'HRV'
     BLOOD_OXYGEN = 'blood_oxygen'
     SKELETAL_MUSCLE = 'skeletal_muscle'
     VISCERAL_FAT = 'visceral_fat'

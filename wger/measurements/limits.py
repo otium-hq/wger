@@ -85,6 +85,9 @@ METRIC_LIMITS: dict[str, dict[str | None, Limits]] = {
     MetricType.RESTING_HEART_RATE: {
         None: Limits(Decimal(30), Decimal(120), Decimal(40), Decimal(100)),
     },
+    # RMSSD from PPG: the hard floor is near zero because a few short beats
+    # really do produce it, the ceiling is well past any healthy adult
+    MetricType.HRV: {None: Limits(Decimal(1), Decimal(500), Decimal(10), Decimal(200))},
     # A saturation cannot exceed 100 %, and the floor is deliberately far below
     # what a pulse oximeter still displays
     MetricType.BLOOD_OXYGEN: {None: Limits(Decimal(50), Decimal(100), Decimal(90), Decimal(100))},

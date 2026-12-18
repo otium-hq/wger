@@ -16,13 +16,19 @@
 # Standard Library
 import datetime
 import uuid
-from typing import Final
 
 # Django
 from django.contrib.auth.models import User
 
 # wger
 from wger.measurements.api.serializers import validate_json_object
+from wger.measurements.ingest_keys import (
+    CATEGORY_DEFAULTS,
+    DERIVED_KEYS,
+    EXTERNAL_ID_NAMESPACE,
+    IMPEDANCE_KEY,
+    KEY_TYPES,
+)
 from wger.measurements.limits import (
     EXTRA_DATA_MAX_BYTES,
     limits_for,
@@ -33,37 +39,6 @@ from wger.measurements.models import (
 )
 from wger.measurements.models.category import MetricType
 from wger.measurements.models.measurement import MeasurementSource
-
-
-EXTERNAL_ID_NAMESPACE: Final = uuid.UUID('6f1c9b7a-2f4e-5d3a-9c8b-1e7d4a2b6c90')
-KNOWN_DEVICES: Final[frozenset[str]] = frozenset({'renpho-scale', 'ad-cuff', 'galaxy-watch'})
-IMPEDANCE_KEY: Final = 'impedance'
-DERIVED_KEYS: Final = frozenset({'bmi'})
-SEGMENTS: Final = ('trunk', 'arm_left', 'arm_right', 'leg_left', 'leg_right')
-FREQUENCIES: Final = ('20khz', '100khz')
-IMPEDANCE_CONTEXTS: Final[frozenset[str]] = frozenset(
-    f'{segment}_{frequency}' for segment in SEGMENTS for frequency in FREQUENCIES
-)
-
-KEY_TYPES: Final[dict[str, str]] = {
-    'body_weight': MetricType.BODY_WEIGHT,
-    'body_fat_percent': MetricType.BODY_FAT,
-    'skeletal_muscle_percent': MetricType.SKELETAL_MUSCLE,
-    'visceral_fat': MetricType.VISCERAL_FAT,
-}
-KEY_UNITS: Final[dict[str, frozenset[str]]] = {
-    'body_weight': frozenset({'kg'}),
-    'body_fat_percent': frozenset({'%'}),
-    'skeletal_muscle_percent': frozenset({'%'}),
-    'visceral_fat': frozenset({'level'}),
-    'bmi': frozenset({'kg/m^2'}),
-    IMPEDANCE_KEY: frozenset({'ohm'}),
-}
-CATEGORY_DEFAULTS: Final[dict[str, tuple[str, str]]] = {
-    MetricType.BODY_FAT: ('Body fat', '%'),
-    MetricType.SKELETAL_MUSCLE: ('Skeletal muscle', '%'),
-    MetricType.VISCERAL_FAT: ('Visceral fat', 'level'),
-}
 
 
 def _result(
@@ -83,6 +58,15 @@ def _result(
 def _category_for(user: User, metric_type: str) -> Category:
     if metric_type == MetricType.BODY_WEIGHT:
         return Category.get_or_create_body_weight(user, unit=user.userprofile.weight_unit)
+    group_type = MetricType.group_of(metric_type)
+    if group_type is not None:
+        name, unit = CATEGORY_DEFAULTS[group_type]
+        group, _ = Category.objects.get_or_create(
+            id=Category.deterministic_id(user.pk, group_type),
+            defaults={'user': user, 'metric_type': group_type, 'name': name, 'unit': unit},
+        )
+        group.create_components()
+        return Category.objects.get(id=Category.deterministic_id(user.pk, metric_type))
     name, unit = CATEGORY_DEFAULTS[metric_type]
     category, _ = Category.objects.get_or_create(
         id=Category.deterministic_id(user.pk, metric_type),

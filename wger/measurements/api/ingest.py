@@ -23,7 +23,7 @@ from django.utils.dateparse import parse_datetime
 from rest_framework import serializers
 
 # wger
-from wger.measurements.ingest import (
+from wger.measurements.ingest_keys import (
     DERIVED_KEYS,
     IMPEDANCE_CONTEXTS,
     IMPEDANCE_KEY,
