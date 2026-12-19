@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -1287,16 +1287,16 @@ wheels = [
 
 [[package]]
 name = "openfoodfacts"
-version = "5.3.0"
+version = "5.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "requests" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/08/46/ddf2e944688d9133f06366e9208ea655dcd623cc2bece4b8b835fa3c4403/openfoodfacts-5.3.0.tar.gz", hash = "sha256:7d62170b390ee33f2f87e82e909642cf17d58e6fd8ba787c8ee70798373dab7b", size = 61345, upload-time = "2026-07-07T12:37:57.963Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ae/9f/31e4d2d396dbb3ffb2a9e9fd9d2b03c13ad064621a3e19a26b7ed9ec434d/openfoodfacts-5.4.1.tar.gz", hash = "sha256:a08e460da64c20db38e06e86d9683bfc2c07285ad087b96013ce794d57baf3f2", size = 62894, upload-time = "2026-10-20T12:22:32.612Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/8a/0cd7e05c52f7dc9137575fdd8b20bd0679145a5322b6c20f00331d5d5ef4/openfoodfacts-5.3.0-py3-none-any.whl", hash = "sha256:00121bcaf476c1bac15c03ac5eb6c46fc31cd58a6b767eefa95e9e04148eb435", size = 64852, upload-time = "2026-07-07T12:37:57.03Z" },
+    { url = "https://files.pythonhosted.org/packages/52/5a/aaccc003ae26092782f9ebe099f0dd73cf1adaf6c24d71f99d888257f3e6/openfoodfacts-5.4.1-py3-none-any.whl", hash = "sha256:8304fd86a7978a517094c25403e0f397b0e2555eaf31f6f60e69fffb89fa30b8", size = 66292, upload-time = "2026-10-20T12:22:33.65Z" },
 ]
 
 [[package]]
@@ -2107,7 +2107,7 @@ requires-dist = [
     { name = "markdown-it-py", specifier = "~=4.2" },
     { name = "markdownify", specifier = "~=1.2" },
     { name = "nh3", specifier = "~=0.3" },
-    { name = "openfoodfacts", specifier = "~=5.3.0" },
+    { name = "openfoodfacts", specifier = "~=5.4.1" },
     { name = "packaging", specifier = "~=26.2" },
     { name = "pillow", specifier = "~=12.3.0" },
     { name = "psycopg", extras = ["binary"], specifier = "~=3.3.2" },
