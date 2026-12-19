@@ -271,7 +271,7 @@ All of these repos live in ~/otium-hq.
 | 🤖 android-engineer | watch, launcher, tv-launcher |
 | 🧠 ai-engineer | agents |
 | ⚙️ backend-engineer | wger, epub-audiobook |
-| 🛰️ embedded-engineer | body-ble |
+| 🛰️ embedded-engineer | |
 
 
 ## Commits & CI
