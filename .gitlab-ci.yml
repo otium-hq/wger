@@ -16,7 +16,7 @@ checks:
 build-image:
   stage: image
   script:
-    # Reason: tag = upstream version + our commit, so the playbook pins an exact build
+    # Reason: tag = upstream version + our commit, so the home server pins an exact build
     - VERSION=$(sed -n "s/^VERSION_STRING = '\(.*\)'/\1/p" wger/version.py)
     - TAG="$CI_REGISTRY_IMAGE:$VERSION-$CI_COMMIT_SHORT_SHA"
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
