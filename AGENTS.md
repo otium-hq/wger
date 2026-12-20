@@ -265,7 +265,7 @@ Park that branch, keep working everything else.
 # Owners
 All of these repos live in ~/otium-hq.
 
-See [team.md](../otium/team.md): who owns each repo, and the wave each owner starts in.
+See [team.md](../otium/team.md): who owns each repo, and the order they start in.
 
 
 ## Commits & CI
