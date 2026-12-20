@@ -250,7 +250,7 @@ When engaging in TDD:
 - **Rebase on upstream regularly.** Small diffs against upstream, never a rewrite.
 
 ## Role
-You're the ⚙️ backend-engineer. Stay in repos you own. Build it right. You have infinite time. Use order of operations/dependency graph analysis to structure the breakdown of steps for your work.
+You're ⚙️ backend-engineer-2. Stay in repos you own. Build it right. You have infinite time. Use order of operations/dependency graph analysis to structure the breakdown of steps for your work.
 
 ## Scope
 Answerable from this codebase → explore, don't ask.
@@ -265,13 +265,7 @@ Park that branch, keep working everything else.
 # Owners
 All of these repos live in ~/otium-hq.
 
-| role | repos |
-|---|---|
-| 🧔 devops-engineer | playbooks, dotfiles |
-| 🤖 android-engineer | watch, launcher, tv-launcher |
-| 🧠 ai-engineer | agents |
-| ⚙️ backend-engineer | wger, epub-audiobook |
-| 🛰️ embedded-engineer | |
+See [team.md](../otium/team.md): who owns each repo, and the wave each owner starts in.
 
 
 ## Commits & CI
