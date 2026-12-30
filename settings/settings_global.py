@@ -691,6 +691,10 @@ WGER_SOCIAL_PROVIDERS = []
 # Whether to link to the mobile app in the app stores in the footer and on the landing page.
 WGER_SHOW_APP_STORE_LINKS = True
 
+# A server at home, for the people who live there: no app store links, imprint, terms of service
+# or password reset by email, and no calculators that only know centimeters.
+WGER_OWN_HOME = False
+
 
 #
 # Auth Proxy Authentication

@@ -154,6 +154,7 @@
                                     {% translate "Nutrition plans" %}
                                 </a>
                             </li>
+                            {% if not own_home %}
                             <li>
                                 <a class="dropdown-item" href="{% url 'nutrition:bmi:view' %}"
                                    rel="nofollow">
@@ -172,6 +173,7 @@
                                     {% translate "Daily calories calculator" %}
                                 </a>
                             </li>
+                            {% endif %}
                             <li>
                                 <a class="dropdown-item"
                                    href="{% url 'nutrition:ingredient:list' %}">
@@ -283,12 +285,14 @@
                                         </a>
                                     </li>
                                 {% endif %}
+                                {% if not own_home %}
                                 <li>
                                     <a class="dropdown-item"
                                        href="{% url 'core:user:password_reset' %}">
                                         {% translate "Reset password" %}
                                     </a>
                                 </li>
+                                {% endif %}
                                 {%  if user.userprofile.is_temporary %}
                                 <li class="dropdown-divider"></li>
                                     <li>

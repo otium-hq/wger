@@ -147,6 +147,7 @@
                 {% endif %}
             </div>
             <div class="col-xl-6 col-md-3">
+                {% if not own_home %}
                 <ul class="list-unstyled mb-0 pt-2">
                     <li>
                         <a href="{% url 'core:imprint' %}" class="text-muted small">
@@ -159,6 +160,7 @@
                         </a>
                     </li>
                 </ul>
+                {% endif %}
             </div>
 
             {#                                         #}

@@ -72,9 +72,11 @@
                                     {% else %}
                                         <span></span>
                                     {% endif %}
+                                    {% if not own_home %}
                                     <a href="{% url 'core:user:password_reset' %}">
                                         {% translate "Forgot password?" %}
                                     </a>
+                                    {% endif %}
                                 </div>
 
                                 <button type="submit" class="btn btn-success w-100">
