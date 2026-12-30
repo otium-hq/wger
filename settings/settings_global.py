@@ -695,6 +695,9 @@ WGER_SHOW_APP_STORE_LINKS = True
 # or password reset by email, and no calculators that only know centimeters.
 WGER_OWN_HOME = False
 
+# Where the code of this server is. Whoever runs a changed wger links to their own (AGPL, section 13).
+WGER_SOURCE_URL = 'https://github.com/wger-project/wger'
+
 
 #
 # Auth Proxy Authentication

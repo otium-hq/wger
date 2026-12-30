@@ -46,6 +46,12 @@ class OwnHomeTestCase(WgerTestCase):
             for page in pages
         ]
 
+    @override_settings(WGER_SOURCE_URL='https://code.example.com/our-wger')
+    def test_a_changed_wger_links_to_its_own_code(self):
+        response = self.client.get(reverse('core:user:login'))
+
+        self.assertContains(response, 'href="https://code.example.com/our-wger"')
+
     def test_a_public_site_has_them_all(self):
         login, inside = self.links()
 

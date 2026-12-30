@@ -36,6 +36,7 @@ def processor(request):
         'allow_registration': settings.WGER_SETTINGS.get('ALLOW_REGISTRATION', False),
         'show_app_store_links': settings.WGER_SHOW_APP_STORE_LINKS and not settings.WGER_OWN_HOME,
         'own_home': settings.WGER_OWN_HOME,
+        'source_url': settings.WGER_SOURCE_URL,
 
         # Languages
         'i18n_language': get_language_data(
