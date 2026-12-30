@@ -16,9 +16,10 @@ checks:
 build-image:
   stage: image
   script:
-    # Reason: tag = upstream version + our commit, so the home server pins an exact build
+    # Reason: tag = upstream version + build number + our commit. The home server pins an exact build, and its restore
+    # refuses data from a newer one: it compares tags, so something in them must only go up
     - VERSION=$(sed -n "s/^VERSION_STRING = '\(.*\)'/\1/p" wger/version.py)
-    - TAG="$CI_REGISTRY_IMAGE:$VERSION-$CI_COMMIT_SHORT_SHA"
+    - TAG="$CI_REGISTRY_IMAGE:$VERSION-$CI_PIPELINE_IID-$CI_COMMIT_SHORT_SHA"
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     - docker build -f extras/docker/production/Dockerfile -t "$TAG" .
     - docker push "$TAG"
