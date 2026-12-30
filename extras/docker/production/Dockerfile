@@ -68,6 +68,15 @@ RUN npm ci --production \
     && wget -qO- ${RELEASE_URL} | tar -xz -C node_modules/${PACKAGE_NAME} --strip-components=1 \
     && find node_modules/${PACKAGE_NAME}/build -exec touch {} +
 
+###########
+# Exercise images
+###########
+# Reason: its own stage, so docker keeps the result and a build doesn't download them all again
+FROM wger/base:latest AS exercise-pictures
+RUN pip3 install --break-system-packages --no-cache-dir pillow
+COPY extras/docker/production/exercise-pictures.py /
+RUN python3 /exercise-pictures.py /exercise-pictures
+
 ########
 # Final
 ########
@@ -91,6 +100,7 @@ COPY --chown=wger:wger . /home/wger/src
 COPY --chown=wger:wger --from=builder /root/src/node_modules /home/wger/src/node_modules
 COPY --chown=wger:wger --from=builder /root/src/wger/core/static/bootstrap-compiled.css /home/wger/src/wger/core/static/bootstrap-compiled.css
 COPY --chown=wger:wger --from=builder /root/src/wger/core/static/bootstrap-compiled.css.map /home/wger/src/wger/core/static/bootstrap-compiled.css.map
+COPY --chown=wger:wger --from=exercise-pictures /exercise-pictures /home/wger/exercise-pictures
 COPY ${DOCKER_DIR}/entrypoint.sh /home/wger/entrypoint.sh
 COPY ${DOCKER_DIR}/celery/start-beat /start-beat
 COPY ${DOCKER_DIR}/celery/start-worker /start-worker
