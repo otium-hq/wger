@@ -414,7 +414,9 @@ class UserDetailPageMacroUnitTestCase(WgerTestCase):
         response = self.client.get(reverse('core:user:overview', kwargs={'pk': member.pk}))
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, 'oz')
+        # The random CSRF token can have these two letters too
+        page = response.content.decode().replace(str(response.context['csrf_token']), '')
+        self.assertNotIn('oz', page)
 
 
 class UserTrustworthinessTestCase(WgerTestCase):
