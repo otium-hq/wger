@@ -30,6 +30,7 @@ from django.urls import reverse
 
 # Third Party
 from PIL import Image as PILImage
+from requests import ConnectionError
 from rest_framework import status
 
 # wger
@@ -522,6 +523,13 @@ class IngredientModelTestCase(WgerTestCase):
         self.assertEqual(ingredient.license_author, 'open food facts, MrX')
         self.assertTrue(ingredient.is_vegan)
         self.assertTrue(ingredient.is_vegetarian)
+
+    @patch('openfoodfacts.api.ProductResource.get', side_effect=ConnectionError)
+    def test_fetch_from_off_no_connection(self, mock_api: MagicMock):
+        """
+        Without a connection to OFF the product is just not found
+        """
+        self.assertIsNone(Ingredient.fetch_ingredient_from_off('1234'))
 
     @patch('openfoodfacts.api.ProductResource.get')
     def test_fetch_from_off_updates_existing_serving_unit(self, mock_api: MagicMock):
