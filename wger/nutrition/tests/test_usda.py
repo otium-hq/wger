@@ -278,3 +278,40 @@ class ExtractInfoFromUSDATestCase(SimpleTestCase):
 
         entry = {'nutrient': {'unitName': 'g'}, 'amount': 'invalid'}
         self.assertRaises(ValueError, convert_to_grams, entry)
+
+
+class UsdaEnergyTestCase(SimpleTestCase):
+    """
+    The energy of official USDA foods is taken as it is, that of branded ones is checked
+    """
+
+    @staticmethod
+    def food(name: str, data_type: str, energy: float, protein: float, carbs: float, fat: float):
+        amounts = {1008: energy, 1003: protein, 1005: carbs, 1004: fat}
+        return {
+            'fdcId': 1,
+            'description': name,
+            'dataType': data_type,
+            'foodNutrients': [
+                {'nutrient': {'id': pk, 'unitName': 'g'}, 'amount': amount}
+                for pk, amount in amounts.items()
+            ],
+        }
+
+    def test_official_beer(self):
+        beer = extract_info_from_usda(self.food('Beer', 'SR Legacy', 43, 0.46, 3.55, 0), 1)
+        self.assertEqual(beer.energy, 43)
+
+    def test_official_lemon(self):
+        lemon = self.food('Lemons, raw', 'SR Legacy', 29, 1.1, 9.32, 0.3)
+        # Fiber
+        lemon['foodNutrients'].append({'nutrient': {'id': 1079, 'unitName': 'g'}, 'amount': 2.8})
+        self.assertEqual(extract_info_from_usda(lemon, 1).energy, 29)
+
+    def test_official_other_checks(self):
+        with self.assertRaises(ValueError):
+            extract_info_from_usda(self.food('Foo', 'SR Legacy', 100, 101, 0, 0), 1)
+
+    def test_branded(self):
+        with self.assertRaises(ValueError):
+            extract_info_from_usda(self.food('Foo', 'Branded', 43, 0.46, 3.55, 0), 1)

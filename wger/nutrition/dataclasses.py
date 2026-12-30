@@ -71,7 +71,7 @@ class IngredientData:
     serving_size_amount: Optional[float] = None
     nutriscore: Optional[str] = None
 
-    def sanity_checks(self):
+    def sanity_checks(self, check_energy: bool = True):
         if not self.name:
             raise ValueError('Name is empty!')
         self.name = self.name[:200]
@@ -123,6 +123,9 @@ class IngredientData:
 
         if self.nutriscore is not None and self.nutriscore not in ('a', 'b', 'c', 'd', 'e'):
             raise ValueError(f'Invalid nutriscore value: {self.nutriscore}')
+
+        if not check_energy:
+            return
 
         # Energy plausibility: the declared energy must roughly match the energy
         # computed from the macronutrients. Fiber counts with 2 kcal/g since it is

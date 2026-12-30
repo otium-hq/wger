@@ -120,5 +120,7 @@ def extract_info_from_usda(product_data: dict, language: int) -> IngredientData:
         license_title=name,
         license_object_url=object_url,
     )
-    ingredient_data.sanity_checks()
+    # The SR Legacy foods are official figures. Their energy includes alcohol, and their
+    # carbohydrates include the fiber, so neither fits the formula for food labels.
+    ingredient_data.sanity_checks(check_energy=product_data.get('dataType') != 'SR Legacy')
     return ingredient_data
