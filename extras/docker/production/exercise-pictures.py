@@ -38,7 +38,12 @@ def save(folder: Path, data: dict) -> dict:
         small = ImageOps.exif_transpose(image).convert('RGBA')
         small.thumbnail(SIZE)
         small.save(folder / name, quality=80)
-    return data | {'image': name}
+    # Reason: the licenses want changes to be mentioned
+    return data | {
+        'image': name,
+        'license_title': f'{data["license_title"]} (scaled to {SIZE[0]} px)'.strip(),
+        'license_object_url': data['license_object_url'] or data['image'],
+    }
 
 
 def main(folder: Path) -> None:
@@ -48,6 +53,8 @@ def main(folder: Path) -> None:
         page = json.loads(fetch(url))
         images += [data for data in page['results'] if data['license_author'].strip()]
         url = page['next']
+    if len(images) < 250:
+        raise ValueError(f'Only {len(images)} images name an author, did the API change?')
     with ThreadPoolExecutor(4) as pool:
         images = list(pool.map(lambda data: save(folder, data), images))
     (folder / 'images.json').write_text(json.dumps(images))
